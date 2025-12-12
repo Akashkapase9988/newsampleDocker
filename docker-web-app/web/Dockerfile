@@ -5,11 +5,14 @@ WORKDIR /app
 # Copy package files
 COPY package*.json ./
 
-# Install dependencies
-RUN npm ci --only=production
+# Install dependencies - CHANGED LINE
+RUN npm install --only=production    # Changed from "npm ci --only=production"
 
 # Copy application code
 COPY . .
+
+# Create a public directory for static files
+RUN mkdir -p public
 
 # Expose port
 EXPOSE 3000
